@@ -8,5 +8,7 @@ export const colors = {
   title: '#FFFFFF',
   subtitle: '#C9D2F5',
   accent: '#318b6d',
+  error: '#C62828',
+  border: '#C9CEE3',
   onAccent: '#10231D',
 };
