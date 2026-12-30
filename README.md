@@ -3,13 +3,13 @@
 Aplicación móvil de gestión de tareas hecha con React Native y Expo (SDK 58).
 Proyecto final del curso de Desarrollo de Aplicaciones de Coderhouse.
 
-**Checkpoint 3:** formulario de creación de tareas con estado, validaciones y feedback visual.
+**Checkpoint 4:** lista de tareas con `FlatList`, estado vacío y detalle de cada tarea.
 
 ## Pantallas
 
-- `AddTaskScreen`: pantalla que carga `App.js`; formulario con título (mín. 5), descripción (mín. 10) y categoría.
-- `ProfileScreen`: muestra el perfil con `ProfileCard`.
-- `HomeScreen`: base para la lista de tareas; reutiliza `ProfileCard` con otros datos. Para verla, renderizala en `App.js`.
+- `HomeScreen`: pantalla que carga `App.js`; formulario, lista de tareas y estado vacío.
+- `TaskDetailScreen`: detalle de la tarea elegida, con botones para volver y eliminar.
+- `ProfileScreen`: perfil con `ProfileCard`.
 
 ## Cómo ejecutarlo
 

@@ -1,11 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import AddTaskScreen from './src/screens/AddTaskScreen';
+import HomeScreen from './src/screens/HomeScreen';
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <AddTaskScreen />
+      <HomeScreen />
       <StatusBar style="light" />
     </SafeAreaProvider>
   );

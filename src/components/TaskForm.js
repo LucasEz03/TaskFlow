@@ -1,15 +1,12 @@
 import { useRef, useState } from 'react';
 import {
   Alert,
-  KeyboardAvoidingView,
-  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import FormInput from '../components/FormInput';
+import FormInput from './FormInput';
 import { colors } from '../constants/colors';
 import { spacing } from '../constants/spacing';
 
@@ -34,7 +31,7 @@ function validateForm(title, description, category) {
   return errors;
 }
 
-export default function AddTaskScreen() {
+export default function TaskForm({ onAddTask }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
@@ -64,90 +61,77 @@ export default function AddTaskScreen() {
     if (!isValid) return;
 
     const task = {
+      id: Date.now().toString(),
+      completed: false,
       title: title.trim(),
       description: description.trim(),
       category,
       createdAt: new Date(),
     };
     console.log('Nueva tarea:', task);
+    onAddTask(task);
     Alert.alert('Éxito', 'Tarea capturada localmente');
     resetForm();
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView style={styles.flex} behavior="padding">
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.heading}>Nueva tarea</Text>
-          <View style={styles.card}>
-            <FormInput
-              label="Título"
-              placeholder="Ej: Estudiar React Native"
-              value={title}
-              onChangeText={setTitle}
-              onBlur={() => markTouched('title')}
-              error={visibleError('title')}
-              autoCapitalize="sentences"
-              keyboardType="default"
-              returnKeyType="next"
-              submitBehavior="submit"
-              onSubmitEditing={() => descriptionRef.current?.focus()}
-            />
-            <FormInput
-              ref={descriptionRef}
-              label="Descripción"
-              placeholder="¿Qué tenés que hacer?"
-              value={description}
-              onChangeText={setDescription}
-              onBlur={() => markTouched('description')}
-              error={visibleError('description')}
-              autoCapitalize="sentences"
-              returnKeyType="done"
-              submitBehavior="blurAndSubmit"
-              multiline
-              style={styles.textArea}
-            />
+    <View style={styles.card}>
+      <FormInput
+        label="Título"
+        placeholder="Ej: Estudiar React Native"
+        value={title}
+        onChangeText={setTitle}
+        onBlur={() => markTouched('title')}
+        error={visibleError('title')}
+        autoCapitalize="sentences"
+        keyboardType="default"
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => descriptionRef.current?.focus()}
+      />
+      <FormInput
+        ref={descriptionRef}
+        label="Descripción"
+        placeholder="¿Qué tenés que hacer?"
+        value={description}
+        onChangeText={setDescription}
+        onBlur={() => markTouched('description')}
+        error={visibleError('description')}
+        autoCapitalize="sentences"
+        returnKeyType="done"
+        submitBehavior="blurAndSubmit"
+        multiline
+        style={styles.textArea}
+      />
 
-            <Text style={styles.label}>Categoría</Text>
-            <View style={styles.categories}>
-              {CATEGORIES.map((item) => (
-                <TouchableOpacity
-                  key={item}
-                  style={[styles.chip, category === item && styles.chipSelected]}
-                  onPress={() => setCategory(item)}
-                >
-                  <Text style={[styles.chipText, category === item && styles.chipTextSelected]}>
-                    {item}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-            {errors.category ? <Text style={styles.error}>{errors.category}</Text> : null}
+      <Text style={styles.label}>Categoría</Text>
+      <View style={styles.categories}>
+        {CATEGORIES.map((item) => (
+          <TouchableOpacity
+            key={item}
+            style={[styles.chip, category === item && styles.chipSelected]}
+            onPress={() => setCategory(item)}
+          >
+            <Text style={[styles.chipText, category === item && styles.chipTextSelected]}>
+              {item}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+      {errors.category ? <Text style={styles.error}>{errors.category}</Text> : null}
 
-            <TouchableOpacity
-              style={[styles.button, isDisabled && styles.buttonDisabled]}
-              onPress={handleAddTask}
-              disabled={isDisabled}
-            >
-              <Text style={styles.buttonText}>Guardar</Text>
-            </TouchableOpacity>
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+      <TouchableOpacity
+        style={[styles.button, isDisabled && styles.buttonDisabled]}
+        onPress={handleAddTask}
+        disabled={isDisabled}
+      >
+        <Text style={styles.buttonText}>Guardar</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  flex: { flex: 1 },
-  content: { padding: spacing.lg },
-  heading: {
-    color: colors.title,
-    fontSize: 32,
-    fontWeight: 'bold',
-    marginBottom: spacing.lg,
-  },
   card: { backgroundColor: colors.surface, borderRadius: 16, padding: spacing.md },
   textArea: { minHeight: 100, textAlignVertical: 'top' },
   label: { color: colors.text, fontWeight: '600', marginBottom: spacing.sm },
