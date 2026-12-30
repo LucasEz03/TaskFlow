@@ -3,7 +3,12 @@
 Aplicación móvil de gestión de tareas hecha con React Native y Expo (SDK 58).
 Proyecto final del curso de Desarrollo de Aplicaciones de Coderhouse.
 
-**Checkpoint 1:** estructura base y pantalla de bienvenida.
+**Checkpoint 2:** arquitectura de carpetas, componente `ProfileCard` y pantallas base.
+
+## Pantallas
+
+- `ProfileScreen`: pantalla que carga `App.js`; muestra el perfil con `ProfileCard`.
+- `HomeScreen`: base para la lista de tareas; reutiliza `ProfileCard` con otros datos. Para verla, renderizala en `App.js`.
 
 ## Cómo ejecutarlo
 
@@ -24,7 +29,7 @@ src/
   assets/           Imágenes y fuentes
   components/       Componentes reutilizables
   screens/          Pantallas
-  theme/            Colores
+  constants/        Colores y espaciados
 ```
 # TaskFlow
 
